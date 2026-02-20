@@ -11,10 +11,6 @@ COMPOSE = docker compose
 build:
 	COMPOSE_BAKE=true $(COMPOSE) build
 
-# Build the image in detached mode (no cache)
-build-d:
-	COMPOSE_BAKE=true $(COMPOSE) build -d
-
 # Start everything in the background
 up:
 	COMPOSE_BAKE=true $(COMPOSE) up -d
@@ -51,6 +47,7 @@ startapp:
 		exit 1; \
 	fi
 	$(COMPOSE) exec backend python manage.py startapp $(APP)
+	sudo chown -R $(USER):$(USER) backend/$(APP)
 
 # Make migrations for a specific app
 makemigrations:
